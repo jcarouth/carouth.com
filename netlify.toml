@@ -1,7 +1,7 @@
 [build]
 command = "npm run production"
 publish = "build_production"
-environment = { PHP_VERSION = "7.4" }
+environment = { PHP_VERSION = "8.3", NODE_VERSION = "22" }
 
 [[redirects]]
 from = "/blog/2014/05/25/signing-pgp-keys/"
