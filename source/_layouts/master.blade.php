@@ -32,7 +32,8 @@
         <link rel="preconnect" href="https://fonts.gstatic.com">
 
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="{{ mix('css/main.css', 'assets/build') }}">
+        @viteRefresh()
+        <link rel="stylesheet" href="{{ vite('source/_assets/sass/main.scss') }}">
 
         <style>
             [x-cloak] {
@@ -120,7 +121,7 @@
             </span>
         </footer>
 
-        <script defer src="{{ mix('js/main.js', 'assets/build') }}"></script>
+        <script defer type="module" src="{{ vite('source/_assets/js/main.js') }}"></script>
         @stack('scripts')
     </body>
 </html>

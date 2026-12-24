@@ -3,6 +3,7 @@
 /vendor/
 .DS_Store
 /source/assets/build/
+/source/hot
 /.idea/*
 
 # Local Netlify folder

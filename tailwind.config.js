@@ -1,23 +1,10 @@
 module.exports = {
-  future: {
-    removeDeprecatedGapUtilities: true,
-  },
-  purge: {
-    content: [
-      'source/**/*.html',
-      'source/**/*.md',
-      'source/**/*.js',
-      'source/**/*.php',
-      'source/**/*.vue',
-    ],
-    options: {
-      whitelist: [
-        /language/,
-        /hljs/,
-        /mce/,
-      ],
-    },
-  },
+  content: [
+    'source/**/*.html',
+    'source/**/*.md',
+    'source/**/*.js',
+    'source/**/*.php',
+  ],
   theme: {
     extend: {
       colors: {
@@ -66,11 +53,6 @@ module.exports = {
       '5xl': '2.625rem',
       '6xl': '10rem',
     },
-  },
-  variants: {
-    borderRadius: ['responsive', 'focus'],
-    borderWidth: ['responsive', 'active', 'focus'],
-    width: ['responsive', 'focus']
   },
   plugins: [
     function({ addUtilities }) {
