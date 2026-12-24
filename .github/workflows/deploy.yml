@@ -1,0 +1,48 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci
+      - run: npm run production
+
+      # Pull requests (including Dependabot's) only build, as a check.
+      # Pushes to master deploy to production.
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 8724b8a43c22d1d8ec27b50b686bf748
+          WRANGLER_HIDE_BANNER: "true"
+        run: >-
+          npx -y wrangler@4 pages deploy build_production
+          --project-name=carouth-com
+          --branch=${{ github.ref_name }}
+          --commit-hash=${{ github.sha }}
