@@ -23,14 +23,6 @@ return [
                 return Carbon::parse($post->date)->lessThanOrEqualTo(Carbon::now('America/Chicago'));
             },
         ],
-        'categories' => [
-            'path' => '/articles/categories/{filename}',
-            'posts' => function ($page, $allPosts) {
-                return $allPosts->filter(function ($post) use ($page) {
-                    return $post->categories ? in_array($page->getFilename(), $post->categories, true) : false;
-                });
-            },
-        ],
     ],
 
     // helpers
