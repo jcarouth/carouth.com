@@ -1,95 +1,56 @@
-# Jigsaw Blog Starter Template
+# carouth.com
 
-This is a starter template for creating a beautiful, customizable blog in Jigsaw with minimal effort. You’ll only have to change a few settings and you’re ready to go.
+Source for [Jeff Carouth's](https://carouth.com) personal site and blog. Built with [Jigsaw](https://jigsaw.tighten.co/), a static site generator built on Laravel's Blade templating engine, styled with [Tailwind CSS](https://tailwindcss.com/) and [Alpine.js](https://alpinejs.dev/), and bundled with [Vite](https://vite.dev/) via [`@tighten/jigsaw-vite-plugin`](https://github.com/tighten/jigsaw-vite-plugin).
 
-[View a preview of the blog template.](http://jigsaw-blog-staging.tighten.co/)
+## Requirements
 
-## Installation
+- PHP ^8.2
+- [Composer](https://getcomposer.org/)
+- Node 22+ and npm
 
-After installing Jigsaw, run the following command from your project directory:
+## Setup
 
 ```bash
-./vendor/bin/jigsaw init blog
+composer install
+npm install
 ```
 
-This starter template includes samples of common page types, and comes pre-configured with:
+## Local development
 
-- A fully responsive navigation bar
-- [Tailwind CSS](https://tailwindcss.com/), a utility CSS framework that allows you to customize your design without touching a line of CSS
-- [Purgecss](https://www.purgecss.com/) to remove unused selectors from your CSS, resulting in smaller CSS files
-- Syntax highlighting using [highlight.js](https://highlightjs.org/)
-- A script that automatically generates a `sitemap.xml` file
-- A custom 404 page
-- A component for accepting signups for a [Mailchimp](https://mailchimp.com/) newsletter
-- A sample contact form
-- A search bar powered by [Fuse.js](http://fusejs.io/) and [Vue.js](https://vuejs.org/), which indexes your content automatically and requires zero configuration
-
----
-
-![Blog starter template screenshot](https://user-images.githubusercontent.com/357312/50345466-355c7700-04fd-11e9-83dd-f4e13ecdc97c.png)
-
----
-
-### Configuring your new site
-
-As with all Jigsaw sites, configuration settings can be found in `config.php`; you can update the variables in that file with settings specific to your site. You can also add new configuration variables there to use across your site; take a look at the [Jigsaw documentation](http://jigsaw.tighten.co/docs/site-variables/) to learn more.
-
-```php
-// config.php
-return [
-    'baseUrl' => 'https://my-awesome-jigsaw-site.com/',
-    'production' => false,
-    'siteName' => 'My Site',
-    'siteDescription' => 'Give your blog a boost with Jigsaw.',
-    ...
-];
+```bash
+npm run dev
 ```
 
-> Tip: This configuration file is also where you’ll define any "collections" (for example, a collection of the contributors to your site, or a collection of blog posts organized by topic). Check out the official [Jigsaw documentation](https://jigsaw.tighten.co/docs/collections/) to learn more.
+This starts the Vite dev server, which triggers an initial Jigsaw build (output to `build_local/`) and rebuilds automatically when `source/**/*.{md,php,html}`, `config.php`, `bootstrap.php`, or any listener changes. JS/CSS changes hot-reload through Vite.
 
----
+To build the production site without starting the dev server:
 
-### Adding Content
+```bash
+npm run production
+```
 
-You can write your content using a [variety of file types](http://jigsaw.tighten.co/docs/content-other-file-types/). By default, this starter template expects your content to be located in the `source/_posts/` folder.
+This runs `vite build` (emitting hashed, versioned assets to `source/assets/build/`) and then `vendor/bin/jigsaw build production`, writing the full static site to `build_production/`.
 
-The top of each content page contains a YAML header that specifies how it should be rendered. The `title` attribute is used to dynamically generate HTML `title` and OpenGraph tags for each page. The `extends` attribute defines which parent Blade layout this content file will render with (e.g. `_layouts.post` will render with `source/_layouts/post.blade.php`), and the `section` attribute defines the Blade "section" that expects this content to be placed into it.
+## Content
+
+Articles live in `source/_posts/` as Markdown files with a YAML front-matter block:
 
 ```yaml
 ---
 extends: _layouts.post
 section: content
-title: Getting Started
-date: 2018-12-25
-description: Getting started with the Jigsaw blog starter template
-cover_image: /assets/img/post-cover-image-2.png
+title: Post Title
+date: 2021-02-21
+description: Short description used for meta tags
 featured: true
+categories: [Netlify, AlpineJS]
+excerpt: Shown in post previews and RSS.
+twitter_image: post-image.png
 ---
 ```
 
----
+Posts dated in the future, or with `published: false`, are excluded from the build (see the `posts` collection filter in `config.php`). Site-wide configuration, collections, and Jigsaw helper functions live in `config.php`. The sitemap and `index.json` search-index files are regenerated after every build via `listeners/GenerateSitemap.php` and `listeners/GenerateIndex.php`.
 
-### Adding Assets
+## Deployment
 
-Any assets that need to be compiled (such as JavaScript, Less, or Sass files) can be added to the `source/_assets/` directory, and Laravel Mix will process them when running `npm run local` or `npm run production`. The processed assets will be stored in `/source/assets/build/` (note there is no underscore on this second `assets` directory).
-
-Then, when Jigsaw builds your site, the entire `/source/assets/` directory containing your built files (and any other directories containing static assets, such as images or fonts, that you choose to store there) will be copied to the destination build folders (`build_local`, on your local machine).
-
-Files that don't require processing (such as images and fonts) can be added directly to `/source/assets/`.
-
-[Read more about compiling assets in Jigsaw using Laravel Mix.](http://jigsaw.tighten.co/docs/compiling-assets/)
-
----
-
-## Building Your Site
-
-Now that you’ve edited your configuration variables and know how to customize your styles and content, let’s build the site.
-
-```bash
-# build static files with Jigsaw
-./vendor/bin/jigsaw build
-
-# compile assets with Laravel Mix
-# options: dev, staging, production
-npm run dev
-```
+The site deploys automatically via [Netlify](https://www.netlify.com/) on push to `master` (see `netlify.toml`): it runs `npm run production` and publishes `build_production/`. DNS for carouth.com is managed in Cloudflare, outside this repository.
