@@ -16,7 +16,7 @@ Requires PHP ^8.2, Node 22+.
 ## Commands
 
 - `npm run dev` — Vite dev server with HMR + auto Jigsaw rebuild on `.md`/`.php`/`.html` changes. Output: `build_local/`.
-- `npm run production` — `vite build` then `vendor/bin/jigsaw build production`. Output: `build_production/`. This is the exact command Netlify runs on deploy (`netlify.toml`).
+- `npm run production` — `vite build` then `vendor/bin/jigsaw build production`. Output: `build_production/`. This is the exact command the deploy workflow runs (`.github/workflows/deploy.yml`).
 - No test suite or linter configured.
 
 ## Key files
@@ -29,8 +29,8 @@ Requires PHP ^8.2, Node 22+.
 ## Workflow
 
 - Repo history is direct commits to `master` — no PR-based workflow for routine changes. Dependabot opens PRs for npm/composer bumps; these get reviewed/merged or closed manually.
-- Pushing to `master` triggers an immediate live Netlify deploy. Treat it accordingly — don't push broken builds.
-- DNS is managed in Cloudflare, outside this repo.
+- Pushing to `master` triggers an immediate live deploy to Cloudflare Pages via GitHub Actions. Treat it accordingly — don't push broken builds. PRs (including Dependabot's) run the build as a check but don't deploy.
+- DNS and the Pages project are managed in Terraform in the `cloudflare-infra` repo, outside this one.
 
 ## Known quirks
 

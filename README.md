@@ -53,4 +53,4 @@ Posts dated in the future, or with `published: false`, are excluded from the bui
 
 ## Deployment
 
-The site deploys automatically via [Netlify](https://www.netlify.com/) on push to `master` (see `netlify.toml`): it runs `npm run production` and publishes `build_production/`. DNS for carouth.com is managed in Cloudflare, outside this repository.
+The site deploys to [Cloudflare Pages](https://pages.cloudflare.com/) from GitHub Actions on every push to `master` (see `.github/workflows/deploy.yml`): it runs `npm run production` and uploads `build_production/` with Wrangler. Pull requests run the same build as a check without deploying. The Pages project and DNS are managed in Terraform in the `cloudflare-infra` repository.
